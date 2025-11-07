@@ -12,19 +12,18 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('treinos', function (Blueprint $table) {
-        $table->id('idTreino');
-        $table->string('nome', 255);
-        $table->string('descricao', 255)->nullable();
-        $table->dateTime('data_realizado');
-        $table->integer('duracao_treino')->nullable(); 
-       
-        $table->unsignedBigInteger('user_id');
+            $table->id('idTreino');
+            $table->string('nome', 255);
+            $table->string('descricao', 255)->nullable();
+            $table->dateTime('data_realizado');
+            $table->integer('duracao_treino')->nullable();
 
-        $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
-       
-        $table->timestamps();
-});
+            $table->unsignedBigInteger('user_id');
 
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+
+            $table->timestamps();
+        });
     }
 
     /**

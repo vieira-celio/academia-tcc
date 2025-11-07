@@ -11,22 +11,21 @@ return new class extends Migration
      */
     public function up(): void
     {
-       Schema::create('exercicio_dos_treinos', function (Blueprint $table) {
-        $table->id(); 
-        $table->float('peso')->nullable();
-        $table->integer('series');
-        $table->integer('repeticoes');
-        $table->string('descricao', 255)->nullable();
+        Schema::create('exercicio_dos_treinos', function (Blueprint $table) {
+            $table->id();
+            $table->float('peso')->nullable();
+            $table->integer('series');
+            $table->integer('repeticoes');
+            $table->string('descricao', 255)->nullable();
 
-        $table->unsignedBigInteger('treino_idTreino');
-        $table->unsignedBigInteger('exercicio_idExercicio');
+            $table->unsignedBigInteger('treino_idTreino');
+            $table->unsignedBigInteger('exercicio_idExercicio');
 
-        $table->foreign('treino_idTreino')->references('idTreino')->on('treinos')->onDelete('cascade');
-        $table->foreign('exercicio_idExercicio')->references('idExercicio')->on('exercicios')->onDelete('cascade');
+            $table->foreign('treino_idTreino')->references('idTreino')->on('treinos')->onDelete('cascade');
+            $table->foreign('exercicio_idExercicio')->references('idExercicio')->on('exercicios')->onDelete('cascade');
 
-        $table->timestamps();
-});
-
+            $table->timestamps();
+        });
     }
 
     /**

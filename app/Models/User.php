@@ -10,9 +10,9 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     public function treinos()
-{
-    return $this->hasMany(Treino::class, 'user_id');
-}
+    {
+        return $this->hasMany(Treino::class, 'user_id');
+    }
 
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;

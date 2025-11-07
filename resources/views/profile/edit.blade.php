@@ -1,8 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-xl text-white leading-tight">
             {{ __('Profile') }}
         </h2>
+        <div class="pt-4">
+        <a href="/exercicios">
+            <x-primary-button class="bg-black text-center text-neutral-500">Pro futuro.</x-primary-button>
+        </div>
     </x-slot>
 
     <div class="py-12">

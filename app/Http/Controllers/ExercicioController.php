@@ -23,7 +23,7 @@ class ExercicioController extends Controller
      */
     public function create()
     {
-        return view('exercicios.create');
+        //
     }
 
     /**
@@ -42,8 +42,8 @@ class ExercicioController extends Controller
 
         Exercicio::create($validatedData);
 
-        return redirect()->route('exercicios.create')
-        ->with('success', 'Exercício cadastrado com sucesso.');
+        return redirect()->route('exercicios.index')
+            ->with('success', 'Exercício cadastrado com sucesso.');
     }
 
     /**
@@ -76,7 +76,7 @@ class ExercicioController extends Controller
         $exercicio->update($request->all());
 
         return redirect()->route('exercicios.index')
-        ->with('success', 'Exercício atualizado com sucesso.');
+            ->with('success', 'Exercício atualizado com sucesso.');
     }
 
     /**
@@ -87,6 +87,6 @@ class ExercicioController extends Controller
         $exercicio->delete();
 
         return redirect()->route('exercicios.index')
-        ->with('success', 'Exercício excluído com sucesso.');
+            ->with('success', 'Exercício excluído com sucesso.');
     }
 }
