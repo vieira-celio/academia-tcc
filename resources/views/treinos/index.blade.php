@@ -31,6 +31,12 @@
 
             <h3 class="text-center pb-8 pt-4">Adicionar exercicios ao treino:</h3>
             @foreach ($exercicios as $exercicio)
+            @if ($errors->has('exercicio_nao_selecionado'))
+                <div class="text-red-500 text-sm mb-4">
+                {{ $errors->first('exercicio_nao_selecionado') }}
+                </div>
+            @endif
+
                 <div class="w-full flex flex-wrap items-center p-8 border border-neutral-800 rounded-md  bg-neutral-900">
                     <div class="pr-4">
                         <label>{{ $exercicio->nome }}</label>
@@ -128,7 +134,7 @@
                             <th class="p-4 w-[140px] border-r border-neutral-600 break-words">Imagem</th>
                             <th class="p-4 w-[100px] border-r border-neutral-600 break-words">Peso (kg)</th>
                             <th class="p-4 w-[100px] border-r border-neutral-600 break-words">Séries</th>
-                            <th class="p-4 w-[100px] border-r border-neutral-600 break-words">Repetições</th>
+                            <th class="p-4 w-[110px] border-r border-neutral-600 break-words">Repetições</th>
                             <th class="p-4 w-[280px] border-r border-neutral-600 break-words">Observações (exercício)</th>
                         </tr>
                     </thead>

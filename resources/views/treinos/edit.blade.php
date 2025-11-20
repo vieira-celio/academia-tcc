@@ -35,6 +35,11 @@ no fim da pagina-->
             </div>
 
             <h3 class="text-center pb-8 pt-4">Exercícios do treino</h3>
+            @if ($errors->has('exercicio_nao_selecionado'))
+                <div class="text-red-500 text-sm mb-4">
+                {{ $errors->first('exercicio_nao_selecionado') }}
+                </div>
+            @endif
             @foreach ($exercicios as $exercicio)
                 @php
                     $pivot = $treino->exercicios->firstWhere('idExercicio', $exercicio->idExercicio)?->pivot;
